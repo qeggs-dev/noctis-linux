@@ -1,0 +1,34 @@
+{
+  "name": "noctis-linux",
+  "version": "0.1.0",
+  "description": "NOCTIS Linux - a JavaScript-native userland that boots on the Linux kernel.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Qeggs",
+  "keywords": [
+    "operating-system",
+    "javascript",
+    "linux",
+    "nodejs",
+    "initramfs"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qeggs-dev/noctis-linux.git"
+  },
+  "homepage": "https://github.com/qeggs-dev/noctis-linux#readme",
+  "bugs": {
+    "url": "https://github.com/qeggs-dev/noctis-linux/issues"
+  },
+  "scripts": {
+    "test": "node --test --test-isolation=none tests",
+    "qemu": "node tools/qemu-test.mjs",
+    "qemu:iso": "node tools/qemu-test.mjs --iso",
+    "verify": "node tools/verify.mjs",
+    "verify:iso": "node tools/verify.mjs --iso",
+    "check:public": "node tools/check-public.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

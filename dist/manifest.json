@@ -1,0 +1,23 @@
+{
+  "name": "NOCTIS Linux",
+  "version": "0.1.0",
+  "kernel": "7.3.9-noctis",
+  "runtime": "Node.js 24.22.3",
+  "artifacts": {
+    "bzImage": {
+      "path": "dist/bzImage",
+      "bytes": 15025152,
+      "sha256": "5dfef4f62206c6a439444820b9a293fb683804b72bb3fa38180ede7e95195eb1"
+    },
+    "initramfs.cpio.gz": {
+      "path": "dist/initramfs.cpio.gz",
+      "bytes": 49377809,
+      "sha256": "806398b1bc58b1671268c0db07bf419650b2c8f3076401319e283cc2cb274df2"
+    },
+    "noctis-linux-0.1.0.iso": {
+      "path": "dist/noctis-linux-0.1.0.iso",
+      "bytes": 98189312,
+      "sha256": "7dd2507894a94483f0e0a8e77fe88b63b169a43b2c4dda9e27aeac9abea8c492"
+    }
+  }
+}
