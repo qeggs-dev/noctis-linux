@@ -12,7 +12,7 @@
 - **动态链接二进制**：`/usr/bin/native-hello` 是动态链接 ELF（libc 2.44 + `/lib64/ld-linux-x86-64.so.2`），由 JS 通过系统 API 启动并拿回退出码。
 - **网络**：内核 `ip=dhcp` 配好 eth0；JS 写 DNS 配置；能访问外网（example.com HTTP 200），也提供 0.0.0.0:8080 的 JS HTTP 服务。
 - **协程**：生成器调度器（轮转或等 Promise），见 `src/lib/scheduler.js`。
-- **可引导 ISO**：GRUB + 内核 + initramfs，供 VMware 等 BIOS 虚拟机使用。
+- **可引导 ISO + VMware**：GRUB + 内核 + initramfs 的 ISO；在 VMware Workstation 26（BIOS、NAT）上同样 6/6 phase 通过，宿主请求 8080/whoami 得到 200。
 
 ## 快速开始
 
@@ -34,7 +34,7 @@
 
 - [架构与启动链](docs/architecture.md)
 - [JS 系统 API](docs/system-api.md)
-- [验证与构建](docs/verification.md)
+- [验证与构建](docs/verification.md)（含 VMware 部署步骤）
 - [边界：没做什么](docs/boundaries.md)
 
 ## 边界

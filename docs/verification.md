@@ -2,7 +2,7 @@
 
 ## 已验证环境
 
-- 宿主：Windows 10 x64，Node.js 24.22.3，QEMU 10.1.0。
+- 宿主：Windows 10 x64，Node.js 24.22.3，QEMU 10.1.0，VMware Workstation 26.0.0。
 - 内核编译机：Arch Linux x86_64（16 vCPU）。
 - 客机：Linux 7.3.9-noctis x86_64，2 vCPU，1 GiB。
 
@@ -22,6 +22,7 @@
 | `node --test --test-isolation=none tests` | 5 tests / 5 pass（scheduler 3 + cmdline 2） |
 | QEMU 直启（-kernel + -initrd） | PASS，6/6 phase，hostfwd HTTP 200，宿主机探针命中 1 次，example.com 200 |
 | QEMU GRUB ISO 引导 | PASS，6/6 phase，hostfwd HTTP 200，example.com 200 |
+| VMware Workstation 26（BIOS/NAT，GRUB ISO） | PASS，6/6 phase，example.com 200，宿主请求客机 8080/whoami → 200 且 pid=1 |
 | 内核配置关键项 | 18 项全有（virtio-net/e1000、IP_PNP DHCP、initramfs、devtmpfs、串口、epoll 等） |
 | 公开脱敏扫描 | 33 个文件，0 命中 |
 | 产物哈希 | 与 dist/manifest.json 一致 |
@@ -82,3 +83,12 @@ Linux 7.3.9 官方源码 tarball，sha256 `0b4e36affa68dcfe85fee4575e1760060fbf5
 - `gcc -shared -fPIC -O2 -Wall -I <node>/include/node -o noctis_native.node native/noctis_native.c` → `/usr/lib/noctis/native/noctis_native.node`（N-API 扩展）。
 - `node scripts/build-initramfs.mjs`：把 build/rootfs 与 src/ 叠成 newc cpio（070701）并 gzip，不需要系统 cpio 命令。写 newc 时注意 110 字节头之后名字的 4 字节对齐；脚本里有注释。
 - ISO：用 boot/grub.cfg 作为 grub.cfg，把 bzImage 放 `boot/noctis/vmlinuz`、initramfs 放 `boot/noctis/initramfs.cpio.gz`，`grub-mkrescue -o dist/noctis-linux-0.1.0.iso iso/`。GRUB 用 `console=tty0 console=ttyS0` 双控制台，`ip=dhcp`。
+
+
+## VMware Workstation 部署（已实测）
+
+- 虚拟机目录：`vmware/noctis-linux-0.1.0/`（`noctis-linux.vmx`）。2 vCPU / 1024 MB，BIOS，NAT 网卡 e1000，`sata0:0` 挂 `dist/noctis-linux-0.1.0.iso`，`serial0` 写进同目录的 `serial.log`。
+- 用 VMware Workstation 26.0.0 打开 `noctis-linux.vmx` 开机即可（或在完整权限终端里 `vmrun -T ws start <vmx> nogui`）。
+- 实测脚本：`tools/vmware-test.ps1`（`vmrun start nogui` → 共享读 serial.log → 解析 eth0 地址 → 请求 `http://<ip>:8080/whoami` → `vmrun stop hard`）。
+- 结果：`VMWARE PASS`，`[[NOCTIS_READY]]`，6/6 phase；`[net] interfaces ... eth0=192.168.x.x/24`（VMware NAT DHCP，每次可能变）；example.com HTTP 200；宿主到 guest:8080 的 HTTP 200，JSON 的 `pid` 为 1。原始串口日志见 `dist/vmware-serial.log`。
+- 重要：在 DSH 的 workspace-write（low-integrity）沙箱里，`vmrun` 会报 unable to start、直接起 `vmware-vmx.exe` 会报 `-19 VMX does not have proper group membership`；上面的结果是在一次完整权限的 shell 里跑出来的。

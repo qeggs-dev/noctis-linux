@@ -1,0 +1,25 @@
+
+============================================================
+  NOCTIS Linux 0.1.0 - JavaScript userland on Linux
+============================================================
+[boot] kernel=7.3.9-noctis arch=x64 hostname=noctis
+[boot] PID 1 is JS: pid=1 uid=0 node=v24.22.3 cpus=2
+[fs] write/read/unlink ok: "hello from JS pid 1" (20 bytes)
+[coro] round-robin order=A1 B1 C1 A2 B2 C2 A3 B3 C3
+[coro] stats created=3 steps=12 completed=3
+[coro] promise-yield events=X1 -> X2
+[thread] main threadId=0 workers=A:1:tid=181,B:2:tid=182
+[thread] shared counter=2 sums=124999750000,124999750000 exits=0,0
+[proc] PID 1 is JavaScript: pid=1 ppid=0
+[proc] beta pid=184 ppid=1 timer=armed
+[proc] beta timer fired
+[proc] alpha pid=183 ppid=1 sum=55
+[proc] exits alpha=11 beta=22
+[sysapi] noctis.info name=NOCTIS Linux pid=1 kernel=7.3.9-noctis hostname=noctis cpus=2 node=v24.22.3
+[sysapi] native addon via dlopen: getpid=1 gettid=1 uname=Linux 7.3.9-noctis x86_64
+[native] dynamic ELF exit=42 stdout=[native] dynamic ELF pid=197 libc=2.44 kernel=7.3.9-noctis argv1=from-js
+[net] interfaces lo=127.0.0.1/255.0.0.0 eth0=192.168.42.129/255.255.255.0
+[net] internet-http example.com status=200 bytes=577
+[net] js-http listening 0.0.0.0:8080
+[init] phases=6 passed=6 failures=[]
+[[NOCTIS_READY]]
